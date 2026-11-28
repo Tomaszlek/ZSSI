@@ -44,3 +44,28 @@ Losowy podział nie potwierdza jakości prognoz dla przyszłych lat ani nowych r
 EDA obejmuje cały zbiór; test nie był całkowicie odizolowany od eksploracji danych.
 Dane opisują zarejestrowane zdarzenia, a nie ekspozycję na ruch czy ryzyko wypadku.
 Dobór wariantów opiera się na CV; dalszych zmian nie należy wybierać na podstawie testu.
+
+## Sieć neuronowa i GridSearchCV
+
+Opcjonalna sekcja na końcu notebooka stroi tf.keras.Sequential na danych projektu.
+Adapter sklearn znajduje się w `keras_estimator.py`; cleanlab nie jest wymagany.
+Po instalacji podstawowych zależności zainstaluj TensorFlow w zgodnym środowisku:
+
+```powershell
+python -m pip install -r requirements-neural.txt
+```
+
+W notebooku można użyć `%pip install -r requirements-neural.txt`, po czym zrestartować
+kernel. Zgodność wersji Pythona sprawdź w dokumentacji instalacyjnej TensorFlow:
+https://www.tensorflow.org/install/pip. Nie wszystkie wersje TensorFlow oferują
+pakiety dla każdej wersji Pythona i platformy.
+
+Uruchom preprocessing, a następnie sekcję sieci. Nie jest wymagane wcześniejsze
+wykonanie kosztownej selekcji Random Forest. Domyślne 16 kombinacji oznacza 48
+treningów CV i refit na próbce; później wykonywany jest trening na całym X_train.
+`NN_FULL_GRID=True` włącza 96 kombinacji (288 treningów CV).
+Limit `NN_SAMPLE_LIMIT` dotyczy tylko strojenia. Wyniki są w `nn_cv_results`,
+`nn_test_metrics`, `nn_classification_report`, a pipeline w `nn_best_model`.
+Preprocessing jest dopasowywany wewnątrz foldów, etykiety 1–4 są kodowane w adapterze,
+a wagi klas wyznaczane osobno dla każdego treningu. Adapter ogranicza gęstą macierz
+wejściową do 512 MiB; to limit wejścia, nie całej pamięci wymaganej przez TensorFlow.
