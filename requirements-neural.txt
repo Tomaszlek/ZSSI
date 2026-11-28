@@ -1,0 +1,2 @@
+# Optional dependencies for the TensorFlow section
+tensorflow>=2.16
